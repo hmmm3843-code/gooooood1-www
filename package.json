@@ -1,0 +1,16 @@
+{
+  "name": "--",
+  "version": "1.0.0",
+  "description": "تطبيق ترحيبي تفاعلي - Built with AppForge AI",
+  "scripts": {
+    "android:sync": "npx cap sync android",
+    "android:build": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
