@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي المعرفة الذكي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Cairo', sans-serif; background: #0B1020; color: #fff; }</style>
+</head>
+<body class="min-h-screen p-4 flex flex-col items-center justify-center">
+  <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl">
+    <div class="flex justify-between items-center mb-4">
+      <span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-500/20 text-sky-400">تحدي الذكاء</span>
+      <span id="score" class="text-sm font-extrabold text-amber-400">النقاط: 0</span>
+    </div>
+    <h1 id="q-text" class="text-lg font-extrabold mb-4 leading-relaxed">ما هي اللغة الأساسية لتطوير صفحات الويب التفاعلية؟</h1>
+    <div id="opts" class="space-y-2.5"></div>
+    <p id="msg" class="mt-4 text-xs text-slate-400 text-center"></p>
+  </div>
+  <script>
+    const quiz = [
+      { q: "ما هي اللغة الأساسية لتطوير صفحات الويب التفاعلية؟", a: ["JavaScript", "SQL", "C++"], c: 0 },
+      { q: "ما هو البروتوكول الآمن لتصفح المواقع؟", a: ["FTP", "HTTPS", "SMTP"], c: 1 },
+      { q: "كم يساوي 2 أس 5؟", a: ["16", "32", "64"], c: 1 }
+    ];
+    let idx = 0, pts = 0;
+    function loadQ() {
+      const item = quiz[idx % quiz.length];
+      document.getElementById('q-text').textContent = item.q;
+      const box = document.getElementById('opts');
+      box.innerHTML = '';
+      item.a.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = "w-full text-right p-3.5 rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-bold text-sm transition";
+        b.textContent = opt;
+        b.onclick = () => {
+          if (i === item.c) { pts += 10; document.getElementById('msg').textContent = "✅ إجابة صحيحة! +10 نقاط"; }
+          else { document.getElementById('msg').textContent = "❌ حاول في السؤال التالي"; }
+          document.getElementById('score').textContent = "النقاط: " + pts;
+          idx++;
+          setTimeout(loadQ, 900);
+        };
+        box.appendChild(b);
+      });
+    }
+    loadQ();
+  </script>
+</body>
+</html>

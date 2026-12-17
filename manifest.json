@@ -1,0 +1,10 @@
+{
+  "name": "تطبيق ترحيبي تفاعلي",
+  "short_name": "تطبيق ترحيبي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "orientation": "portrait",
+  "icons": []
+}
